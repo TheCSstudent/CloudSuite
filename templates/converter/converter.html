@@ -1,0 +1,208 @@
+{% extends "layout.html" %}
+
+{% block title %}CloudSuite - Centro de Conversión y Herramientas{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col bg-slate-50/50">
+    <!-- NAVBAR -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    <a href="{{ url_for('index') }}" class="flex items-center gap-2">
+                        <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-xl shadow-md shadow-indigo-200">
+                            ☁️
+                        </div>
+                        <span class="font-bold text-xl text-slate-900 tracking-tight">Cloud<span class="text-indigo-600">Suite</span></span>
+                    </a>
+                </div>
+
+		<!-- Enlaces Centrales -->
+
+		<div class="hidden md:flex items-center justify-center space-x-8 text-sm font-medium text-slate-600">
+                    <a href="{{ url_for('cloud.cloud_explorer') }}" class="hover:text-indigo-600 transition-colors whitespace-nowrap">Nube Privada</a>
+                    <a href="{{ url_for('converter.tool_image_converter') }}" class="text-indigo-600 font-semibold">Conversor</a>
+                    <a href="{{ url_for('converter.tool_pdf_to_text') }}" class="hover:text-indigo-600 transition-colors whitespace-nowrap">Herramientas PDF</a>
+                    <a href="{{ url_for('cloud.public_explorer') }}" class="hover:text-indigo-600 transition-colors whitespace-nowrap">Espacio Público</a>
+                </div>
+
+                <!-- Botones Usuario / Sesión -->
+                <div class="flex items-center gap-3">
+                    {% if session.get('user') %}
+                        <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">
+                            👤 {{ session.get('user') }}
+                        </span>
+                        <a href="{{ url_for('cloud.cloud_explorer') }}" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-xl shadow-sm transition-all">
+                            Mi Panel
+                        </a>
+                        <a href="{{ url_for('logout') }}" class="text-xs text-slate-500 hover:text-slate-800 font-medium">Salir</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="text-sm bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-4 py-2 rounded-xl shadow-sm transition-all">
+                            Iniciar Sesión
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Centro de Conversión y Utilidades</h1>
+            <p class="mt-2 text-sm sm:text-base text-slate-600">Selecciona la herramienta que deseas utilizar. Todas las conversiones se procesan al vuelo de forma rápida y privada.</p>
+            
+            {% if error %}
+            <div class="mt-4 p-3 bg-red-50 border border-red-200 text-red-600 text-xs rounded-xl">
+                {{ error }}
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- GRID DE HERRAMIENTAS -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- 1. Conversor de Imágenes -->
+            <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl font-bold mb-4">
+                        🖼️
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-1">Conversor de Imágenes</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Transforma imágenes entre PNG, JPG, WebP o empaquetalas directamente en un documento PDF.
+                    </p>
+                </div>
+                <form action="{{ url_for('converter.tool_image_converter') }}" method="POST" enctype="multipart/form-data" class="mt-6 pt-4 border-t border-slate-100 space-y-3">
+                    <input type="file" name="file" accept="image/*" required class="block w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+                    <div class="flex items-center gap-2">
+                        <select name="target_format" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="jpeg">Convertir a JPG</option>
+                            <option value="png">Convertir a PNG</option>
+                            <option value="webp">Convertir a WebP</option>
+                            <option value="pdf">Empaquetar a PDF</option>
+                        </select>
+                        <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-xl transition-all shadow-sm whitespace-nowrap">
+                            Procesar
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 2. PDF a Texto -->
+            <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl font-bold mb-4">
+                        📄
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-1">PDF a Texto (.txt)</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Extrae todo el contenido de texto plano de un documento PDF de forma limpia y rápida.
+                    </p>
+                </div>
+                <form action="{{ url_for('converter.tool_pdf_to_text') }}" method="POST" enctype="multipart/form-data" class="mt-6 pt-4 border-t border-slate-100 space-y-3">
+                    <input type="file" name="file" accept=".pdf" required class="block w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100">
+                    <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-all shadow-sm">
+                        Extraer Texto
+                    </button>
+                </form>
+            </div>
+
+            <!-- 3. PDF a Imagen -->
+            <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl font-bold mb-4">
+                        📸
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-1">PDF a Imagen</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Convierte la primera página de un archivo PDF en una imagen independiente en alta calidad.
+                    </p>
+                </div>
+                <form action="{{ url_for('converter.tool_pdf_to_image') }}" method="POST" enctype="multipart/form-data" class="mt-6 pt-4 border-t border-slate-100 space-y-3">
+                    <input type="file" name="file" accept=".pdf" required class="block w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                    <div class="flex items-center gap-2">
+                        <select name="target_format" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="png">Formato PNG</option>
+                            <option value="jpg">Formato JPG</option>
+                        </select>
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2 rounded-xl transition-all shadow-sm whitespace-nowrap">
+                            Convertir
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 4. Audio a MP3 -->
+            <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl font-bold mb-4">
+                        🎵
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-1">Audio a MP3</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Transforma diferentes formatos de audio (WAV, M4A, OGG) a un archivo MP3 estándar.
+                    </p>
+                </div>
+                <form action="{{ url_for('converter.tool_audio_to_mp3') }}" method="POST" enctype="multipart/form-data" class="mt-6 pt-4 border-t border-slate-100 space-y-3">
+                    <input type="file" name="file" accept="audio/*" required class="block w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-amber-50 file:text-amber-700 hover:file:bg-amber-100">
+                    <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-all shadow-sm">
+                        Convertir a MP3
+                    </button>
+                </form>
+            </div>
+
+            <!-- 5. Descarga de Enlaces Online -->
+            <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl font-bold mb-4">
+                        📥
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-1">Descarga Online (Enlaces)</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Pega un enlace de vídeo para descargarlo directamente en formato MP4 o extraer solo el audio en M4A.
+                    </p>
+                </div>
+                <form action="{{ url_for('converter.tool_download_link') }}" method="POST" class="mt-6 pt-4 border-t border-slate-100 space-y-3">
+                    <input type="url" name="url" placeholder="https://www.youtube.com/watch?v=..." required class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                    <div class="flex items-center gap-2">
+                        <select name="media_type" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                            <option value="m4a">Solo Audio (M4A)</option>
+                            <option value="video">Vídeo Completo (MP4)</option>
+                        </select>
+                        <button type="submit" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold px-4 py-2 rounded-xl transition-all shadow-sm whitespace-nowrap">
+                            Descargar
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 6. Conversor Markdown a PDF -->
+            <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl font-bold mb-4">
+                        📝
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-1">Markdown a PDF</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Transforma archivos <code class="text-indigo-600">.md</code> con tablas y bloques de código en documentos PDF maquetados.
+                    </p>
+                </div>
+                <form action="{{ url_for('converter.tool_md_to_pdf') }}" method="POST" enctype="multipart/form-data" class="mt-6 pt-4 border-t border-slate-100 space-y-3">
+                    <input type="file" name="file" accept=".md,.markdown" required class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-600 hover:file:bg-indigo-100">
+                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-xl transition-all shadow-sm">
+                        Convertir a PDF
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-sm text-slate-500">
+        <p>CloudSuite v2.0 • Diseñado con Flask, Blueprints & Tailwind CSS</p>
+    </footer>
+</div>
+{% endblock %}

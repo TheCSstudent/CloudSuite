@@ -1,0 +1,116 @@
+{% extends "layout.html" %}
+
+{% block title %}Espacio Público - CloudVault{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- CABECERA -->
+    <nav class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row justify-between items-center gap-4 mb-8">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-xl">
+                🌐
+            </div>
+            <div>
+                <h1 class="text-xl font-bold text-slate-900">Espacio Público</h1>
+                <p class="text-xs text-slate-500 font-mono">Ruta: /{{ current_subpath }}</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <a href="{{ url_for('index') }}"
+               class="text-sm font-medium text-slate-600 hover:text-indigo-600 px-3 py-2 rounded-xl transition-colors">
+                ← Volver al Inicio
+            </a>
+            {% if session.get('user') %}
+                <a href="{{ url_for('cloud.cloud_explorer') }}"
+                   class="text-sm font-semibold text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-xl border border-indigo-100 transition-colors">
+                    ☁️ Mi CloudVault
+                </a>
+            {% else %}
+                <a href="{{ url_for('login') }}"
+                   class="text-sm font-semibold text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-xl border border-indigo-100 transition-colors">
+                    Iniciar Sesión
+                </a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- AVISO DE SOLO LECTURA -->
+    <div class="mb-6 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-xs text-slate-600 flex items-center justify-between gap-4">
+        <span>Archivos y carpetas disponibles para descarga directa (modo solo lectura).</span>
+        <span class="font-mono text-slate-400 hidden sm:inline">PUBLIC</span>
+    </div>
+
+    <!-- TABLA DE ARCHIVOS PÚBLICOS -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    <th class="py-3 px-6">Nombre del elemento</th>
+                    <th class="py-3 px-6">Tipo</th>
+                    <th class="py-3 px-6 text-right">Acción</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-sm">
+                {% if current_subpath %}
+                <tr class="hover:bg-slate-50/80 transition-colors">
+                    <td class="py-3 px-6">
+                        {% set parent_path = current_subpath.rsplit('/', 1)[0] if '/' in current_subpath else '' %}
+                        <a href="{{ url_for('cloud.public_explorer', subpath=parent_path) }}"
+                           class="flex items-center gap-2 font-semibold text-slate-700 hover:text-indigo-600">
+                            <span>📁</span>
+                            <span>.. (Carpeta Superior)</span>
+                        </a>
+                    </td>
+                    <td class="py-3 px-6 text-xs text-slate-500 font-medium">Directorio</td>
+                    <td class="py-3 px-6 text-right"></td>
+                </tr>
+                {% endif %}
+
+                {% for item in items %}
+                <tr class="hover:bg-slate-50/80 transition-colors">
+                    <td class="py-3 px-6 font-medium text-slate-800">
+                        {% if item.is_dir %}
+                            <a href="{{ url_for('cloud.public_explorer', subpath=item.path) }}"
+                               class="flex items-center gap-2 text-indigo-600 hover:text-indigo-800">
+                                <span>📁</span>
+                                <span class="font-semibold">{{ item.name }}</span>
+                            </a>
+                        {% else %}
+                            <div class="flex items-center gap-2 text-slate-700">
+                                <span>📄</span>
+                                <span>{{ item.name }}</span>
+                            </div>
+                        {% endif %}
+                    </td>
+                    <td class="py-3 px-6 text-xs text-slate-500 font-medium">
+                        {{ 'Carpeta' if item.is_dir else 'Archivo' }}
+                    </td>
+                    <td class="py-3 px-6 text-right">
+                        {% if not item.is_dir %}
+                            <a href="{{ url_for('cloud.public_explorer', subpath=item.path) }}"
+                               class="inline-flex items-center gap-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold px-3 py-1.5 rounded-lg border border-indigo-100 transition-colors">
+                                📥 Descargar
+                            </a>
+                        {% else %}
+                            <a href="{{ url_for('cloud.public_explorer', subpath=item.path) }}"
+                               class="inline-flex items-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 transition-colors">
+                                📂 Abrir
+                            </a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3" class="text-center py-12 text-slate-400 text-sm">
+                        No hay archivos ni carpetas públicas en esta ruta por ahora.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

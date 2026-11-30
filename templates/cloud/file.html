@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!--Page shows a brief of the file and allow the download (template)-->
+<!--Languaje: HTML and Jinja (languaje for template render engine)-->
+<head>
+    <meta charset="UTF-8">
+    <title>El baúl de la UCO</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <main>
+
+        <h1 style="color: antiquewhite; 
+                   font-size: 20px;">
+                   {{ file }}
+        </h1>
+
+        <section class="description">
+            {{ Description }}
+            
+            <br/><button onclick="window.location='{{ url }}?download=Y'">Descargar</button>
+        </section>
+
+        <img src="/static/alpha-27.png" height="50" class="imagen">
+    </main>
+    
+</body>

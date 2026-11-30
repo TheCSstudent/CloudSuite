@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!--Folder`s files list (template)-->
+<!--Languaje: HTML and Jinja (languaje for template render engine)-->
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>El baúl de la UCO</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    
+    <main>
+        <b><span class="prompt1">El_baul_de_la_UCO:</span><span class="prompt2">~/{{ folder }}</span><span>$</span></b>
+        
+        <section>
+            <ul>
+                <p>
+                    {% if '/' in folder %}
+                    <!-- Enlace para ir a la carpeta superior -->
+                    <a href="{{ url_for('folder', folder_path=folder.rsplit('/', 1)[0]) }}" class="directory">../</a>
+                    {% endif %}
+                    
+                    {% for subfolder in subfolders %}
+                        <li><b><a href="{{ url_for('folder', folder_path=folder + '/' + subfolder) }}" class="directory">{{ subfolder }}/</a></b></li>
+                    {% endfor %}
+                </p>
+        
+                <p>
+                    {% for file in files %}
+                        <li><a href="{{ url_for('serve_file', filename=folder + '/' + file) }}" class="files">{{ file }}</a></li>
+                    {% endfor %}
+                </p>
+            </ul>
+            <b><a href="{{ url_for('init') }}" class="directory">~/</a></b>
+        </section>
+        
+    </main>
+    
+</body>
+
+<img src="/static/alpha-27.png" height="50" class="imagen">
+</html>

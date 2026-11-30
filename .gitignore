@@ -1,0 +1,23 @@
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Archivos de datos, usuarios y subidas de la app
+files/
+uploads/
+*.db
+*.sqlite
+*.sqlite3
+
+# Python y entorno virtual
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.venv/
+
+# Sistema y temporales
+*.log
+*.tmp
+.DS_Store

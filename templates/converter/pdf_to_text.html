@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+
+{% block title %}Extraer Texto de PDF{% endblock %}
+
+{% block content %}
+<article style="max-width: 550px; margin: 3rem auto;">
+    <header style="text-align: center;">
+        <h3 style="margin-bottom: 0;">📄 PDF a Texto Plano</h3>
+        <p style="font-size: 0.9rem; opacity: 0.7; margin-top: 0.5rem;">Extrae todo el contenido de texto de un PDF al instante[cite: 1].</p>
+    </header>
+
+    {% if error %}
+        <p style="color: #d9534f; background: rgba(217, 83, 79, 0.1); padding: 0.75rem; border-radius: 4px; text-align: center;">
+            {{ error }}
+        </p>
+    {% endif %}
+
+    <form action="{{ url_for('converter.tool_pdf_to_text') }}" method="POST" enctype="multipart/form-data">
+        <label for="file">Selecciona tu archivo PDF:
+            <input type="file" id="file" name="file" accept="application/pdf" required>
+        </label>
+
+        <button type="submit" class="contrast">Extraer y Descargar .TXT</button>
+    </form>
+    
+    <footer style="text-align: center;">
+        <a href="{{ url_for('index') }}" class="secondary" style="font-size: 0.85rem;">← Volver a la lista de herramientas</a>
+    </footer>
+</article>
+{% endblock %}

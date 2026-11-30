@@ -1,0 +1,141 @@
+{% extends "layout.html" %}
+
+{% block title %}CloudSuite - Plataforma de Almacenamiento, Conversión y Edición PDF{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col">
+    <!-- 1. NAVBAR -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center gap-4">
+                <!-- Logo -->
+                <a href="{{ url_for('index') }}" class="flex items-center gap-2 shrink-0">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-xl shadow-md shadow-indigo-200">
+                        ☁️
+                    </div>
+                    <span class="font-bold text-xl text-slate-900 tracking-tight">Cloud<span class="text-indigo-600">Suite</span></span>
+                </a>
+
+                <!-- Enlaces Centrales -->
+                <div class="hidden md:flex items-center justify-center space-x-8 text-sm font-medium text-slate-600">
+                    <a href="{{ url_for('cloud.cloud_explorer') }}" class="hover:text-indigo-600 transition-colors whitespace-nowrap">Nube Privada</a>
+                    <a href="{{ url_for('converter.tool_image_converter') }}" class="hover:text-indigo-600 transition-colors whitespace-nowrap">Conversor</a>
+                    <a href="{{ url_for('converter.tool_pdf_to_text') }}" class="hover:text-indigo-600 transition-colors whitespace-nowrap">Herramientas PDF</a>
+                    <a href="{{ url_for('cloud.public_explorer') }}" class="hover:text-indigo-600 transition-colors whitespace-nowrap">Espacio Público</a>
+                </div>
+
+                <!-- Botones Usuario -->
+                <div class="flex items-center gap-3 shrink-0">
+                    {% if session.get('user') %}
+                        <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 whitespace-nowrap">
+                            👤 {{ session.get('user') }}
+                        </span>
+                        <a href="{{ url_for('cloud.cloud_explorer') }}" class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow-sm transition-all whitespace-nowrap">
+                            Ir a mi Panel
+                        </a>
+                        <a href="{{ url_for('logout') }}" class="text-sm text-slate-500 hover:text-slate-800 font-medium whitespace-nowrap">Cerrar Sesión</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow-sm transition-all whitespace-nowrap">
+                            Iniciar Sesión
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+   <!-- 2. HERO SECTION CON MÁS ESPACIADO -->
+    <main class="flex-1">
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-40 pb-32 text-center">
+            <h1 class="text-4xl sm:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight max-w-4xl mx-auto">
+                Tu espacio de trabajo en la nube, con <span class="text-indigo-600">edición PDF y conversión</span>
+            </h1>
+            <p class="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">
+                Gestiona tus archivos con total seguridad privada y convierte o edita documentos al vuelo sin registros pesados.
+            </p>    
+        </section>
+
+        <!-- 3. GRID DE 3 PILARES -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Pilar 1: Almacenamiento -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl font-bold mb-4">
+                            📁
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Almacenamiento Seguro</h3>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                            Nube privada aislada por usuario. Navega por subcarpetas, busca ficheros al instante y sube tus documentos con aislamiento de seguridad.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100">
+                        <a href="{{ url_for('cloud.cloud_explorer') }}" class="text-sm font-semibold text-indigo-600 hover:text-indigo-700 flex items-center gap-1">
+                            Explorar Nube Privada &rarr;
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Pilar 2: Conversión -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl font-bold mb-4">
+                            🔄
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Conversión Instantánea</h3>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                            Transforma imágenes entre PNG, JPG y WebP o empaqueta archivos en documentos PDF al vuelo de forma ligera en memoria.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100">
+                        <a href="{{ url_for('converter.tool_image_converter') }}" class="text-sm font-semibold text-indigo-600 hover:text-indigo-700 flex items-center gap-1">
+                            Abrir Conversor &rarr;
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Pilar 3: Edición PDF -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl font-bold mb-4">
+                            ✏️
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Herramientas PDF</h3>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                            Extrae texto plano de documentos, renderiza páginas a imágenes de alta definición y prepara tus archivos para lectura.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100">
+                        <a href="{{ url_for('converter.tool_pdf_to_text') }}" class="text-sm font-semibold text-indigo-600 hover:text-indigo-700 flex items-center gap-1">
+                            Usar Herramientas PDF &rarr;
+                        </a>
+                    </div>
+                </div>
+
+		<!-- Pilar 4: Público -->
+		<div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+    		<div>
+        	    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl font-bold mb-4">
+            🌐
+	            </div>
+           	    <h3 class="text-lg font-bold text-slate-900">Espacio Público</h3>
+	            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+           		 Accede a los archivos y recursos compartidos en la zona pública de forma rápida.
+        	   </p>
+	           </div>
+	 	   <div class="mt-6 pt-4 border-t border-slate-100">
+		        <a href="{{ url_for('cloud.public_explorer') }}" class="text-sm font-semibold text-indigo-600 hover:text-indigo-700 flex items-center gap-1">
+        		    Abrir Público &rarr;
+        		</a>
+	      </div>
+	     </div>	
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-sm text-slate-500">
+        <p>CloudSuite v2.0 • Diseñado con Flask, Blueprints & Tailwind CSS</p>
+    </footer>
+</div>
+{% endblock %}
