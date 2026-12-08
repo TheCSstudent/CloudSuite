@@ -9,6 +9,7 @@ uploads/
 *.db
 *.sqlite
 *.sqlite3
+*.vscode
 
 # Python y entorno virtual
 __pycache__/
