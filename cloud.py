@@ -1,5 +1,6 @@
 import os
 import shutil
+import re
 from flask import flash, Blueprint, render_template, request, redirect, url_for, session, abort, send_from_directory
 from werkzeug.utils import secure_filename
 
@@ -30,6 +31,15 @@ def get_public_root():
     public_root = os.path.join(ROOT_FILES_PATH, PUBLIC_DIR_NAME)
     os.makedirs(public_root, exist_ok=True)
     return os.path.realpath(public_root)
+
+# Funcion para que ordenar las carpetas y los archivos por orden alfabetico
+def sort_key(item):
+        name = item['name']
+        match = re.match(r'^(\d+)', name)
+        has_num = 0 if match else 1
+        num_val = int(match.group(1)) if match else 0
+        dir_order = 0 if item['is_dir'] else 1
+        return (dir_order, has_num, num_val, name.lower())
 
 
 @cloud_bp.route('/cloud/', defaults={'subpath': ''})
@@ -65,8 +75,11 @@ def cloud_explorer(subpath):
             'is_dir': os.path.isdir(entry_path),
             'path': rel_path.replace('\\', '/')
         })
-        
+
+    items.sort(key=sort_key)
+
     return render_template('cloud/cloud.html', items=items, current_subpath=subpath, user=current_user)
+        
 
 
 @cloud_bp.route('/cloud/upload', defaults={'subpath': ''}, methods=['POST'])
